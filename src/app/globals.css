@@ -1,26 +1,114 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Minimalist / Editorial Theme based on zinc */
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f4f4f5;
+  --bg-surface-active: #e4e4e7;
+  
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-focus: #18181b;
+  
+  --text-main: #18181b;
+  --text-muted: #71717a;
+  --text-placeholder: #a1a1aa;
+  
+  /* Accent: A quiet, authoritative slate blue/gray instead of a loud primary */
+  --accent-base: oklch(0.4 0.05 250);
+  --accent-hover: oklch(0.35 0.05 250);
+  
+  /* Geometry & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  
+  /* Motion: Fast, snappy */
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  
+  /* Shadows: oklch based, very subtle, structural not decorative */
+  --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.04);
+  --shadow-2: 0 4px 12px oklch(0% 0 0 / 0.05), 0 1px 2px oklch(0% 0 0 / 0.02);
+  --shadow-3: 0 12px 32px oklch(0% 0 0 / 0.08), 0 4px 8px oklch(0% 0 0 / 0.03);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-page: #09090b;
+    --bg-surface: #18181b;
+    --bg-surface-hover: #27272a;
+    --bg-surface-active: #3f3f46;
+    
+    --border-subtle: #27272a;
+    --border-strong: #3f3f46;
+    --border-focus: #f4f4f5;
+    
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --text-placeholder: #71717a;
+    
+    --accent-base: oklch(0.8 0.05 250);
+    --accent-hover: oklch(0.9 0.05 250);
+
+    --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.3);
+    --shadow-2: 0 4px 12px oklch(0% 0 0 / 0.4), 0 1px 2px oklch(0% 0 0 / 0.2);
+    --shadow-3: 0 12px 32px oklch(0% 0 0 / 0.5), 0 4px 8px oklch(0% 0 0 / 0.3);
   }
 }
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Resume Specific Scope */
+.resume-typography {
+  font-family: var(--font-serif), serif;
+  /* Ensure clean typesetting */
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: all var(--duration-fast) var(--ease-snappy);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input, textarea {
+  font-family: inherit;
+  transition: border-color var(--duration-fast) var(--ease-snappy);
+}
+
+/* 隐藏打印时的无关元素 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #fff !important;
+    color: #000 !important;
+  }
 }
